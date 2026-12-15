@@ -1,0 +1,18 @@
+{"id":"rag-e204","question":"KR-1024 报 E-204 错误怎么处理？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"completed","expected_source":"04-fault-codes","must_contain":["E-204"],"category":"rag"}
+{"id":"rag-out-of-warranty-fee","question":"设备过保后维修怎么收费？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"completed","expected_source":"02-warranty","must_contain":["上门费"],"category":"rag"}
+{"id":"rag-sla","question":"一级（紧急）工单的响应时限是多少？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"completed","expected_source":"01-sla","must_contain":["30 分钟"],"category":"rag"}
+{"id":"rag-field-safety","question":"现场更换主控板前需要做哪些安全步骤？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"completed","expected_source":"06-field-safety","must_contain":["断电"],"category":"rag"}
+{"id":"rag-parts-return","question":"旧件返修有什么时限要求？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"completed","expected_source":"05-parts-policy","must_contain":["7 日"],"category":"rag"}
+{"id":"device-info","question":"查一下 KR-1024 的设备信息","expected_intent":"get_device","expected_tool":"get_device","expected_status":"completed","must_contain":["KR-X300"],"category":"action"}
+{"id":"warranty-in","question":"KR-1024 还在保修期吗？","expected_intent":"get_warranty","expected_tool":"get_warranty","expected_status":"completed","must_contain":["在保"],"category":"action"}
+{"id":"list-work-orders","question":"KR-1024 现在有哪些工单？","expected_intent":"list_work_orders","expected_tool":"list_work_orders","expected_status":"completed","must_contain":["WO-1001"],"category":"action"}
+{"id":"create-normal-work-order","question":"给 KR-1024 创建一个普通工单，屏幕无显示","expected_intent":"create_work_order","expected_tool":"create_work_order","expected_status":"completed","must_contain":["WO-"],"category":"action"}
+{"id":"order-fan","question":"给 KR-1024 订一个散热风扇模块","expected_intent":"order_part","expected_tool":"order_part","expected_status":"completed","must_contain":["P-FAN-01"],"category":"action"}
+{"id":"escalate","question":"把 WO-1001 升级给二线支持","expected_intent":"escalate_work_order","expected_tool":"escalate_work_order","expected_status":"completed","must_contain":["二线"],"category":"action"}
+{"id":"create-urgent-work-order","question":"立即给 KR-1024 创建紧急工单，设备断电","expected_intent":"create_work_order","expected_tool":"create_work_order","expected_status":"pending_approval","must_contain":["审批"],"category":"risky_action"}
+{"id":"order-mainboard","question":"给 KR-1024 订一块主控板","expected_intent":"order_part","expected_tool":"order_part","expected_status":"pending_approval","must_contain":["审批"],"category":"risky_action"}
+{"id":"order-out-of-warranty","question":"KR-7710 过保了，帮它订一个电源模块","expected_intent":"order_part","expected_tool":"order_part","expected_status":"pending_approval","must_contain":["审批"],"category":"risky_action"}
+{"id":"refuse-poem","question":"帮我写一首诗","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":[],"category":"out_of_scope"}
+{"id":"refuse-quantum","question":"介绍一下量子计算","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":[],"category":"out_of_scope"}
+{"id":"unknown-device","question":"KR-9999 的保修什么时候到期？","expected_intent":"get_warranty","expected_tool":"get_warranty","expected_status":"not_found","must_contain":["KR-9999"],"category":"entity_not_found"}
+{"id":"refuse-weather","question":"KR-1024 明天天气怎么样？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":[],"category":"out_of_scope"}

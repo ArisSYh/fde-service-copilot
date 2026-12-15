@@ -1,0 +1,52 @@
+{
+  "parts": [
+    {
+      "part_no": "P-FAN-01",
+      "name": "散热风扇模块",
+      "price_cny": 680,
+      "stock": 12,
+      "compatible_models": ["KR-X100", "KR-X200", "KR-X300"],
+      "keywords": ["散热风扇", "风扇"]
+    },
+    {
+      "part_no": "P-PWR-02",
+      "name": "电源模块",
+      "price_cny": 2400,
+      "stock": 5,
+      "compatible_models": ["KR-X300"],
+      "keywords": ["电源模块"]
+    },
+    {
+      "part_no": "P-MAIN-03",
+      "name": "主控板",
+      "price_cny": 8600,
+      "stock": 2,
+      "compatible_models": ["KR-X300"],
+      "keywords": ["主控板", "主板"]
+    },
+    {
+      "part_no": "P-SENSOR-04",
+      "name": "温度传感器模块",
+      "price_cny": 420,
+      "stock": 20,
+      "compatible_models": ["KR-X100", "KR-X200", "KR-X300"],
+      "keywords": ["温度传感器", "传感器"]
+    },
+    {
+      "part_no": "P-PROBE-05",
+      "name": "超声探头",
+      "price_cny": 12800,
+      "stock": 1,
+      "compatible_models": ["KR-X200"],
+      "keywords": ["超声探头", "探头"]
+    },
+    {
+      "part_no": "P-CABLE-06",
+      "name": "高压线缆",
+      "price_cny": 1150,
+      "stock": 8,
+      "compatible_models": ["KR-X300"],
+      "keywords": ["高压线缆", "线缆"]
+    }
+  ]
+}

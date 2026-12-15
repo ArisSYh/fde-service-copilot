@@ -1,0 +1,76 @@
+{
+  "devices": [
+    {
+      "device_id": "KR-1024",
+      "model": "KR-X300",
+      "customer": "华东安和医院",
+      "site": "影像科",
+      "serial": "X300-2024-00182",
+      "installed_on": "2024-06-18",
+      "warranty_until": "2027-06-17",
+      "warranty_level": "全保",
+      "status": "在用",
+      "last_service_on": "2026-09-02"
+    },
+    {
+      "device_id": "KR-2088",
+      "model": "KR-X200",
+      "customer": "江北明德诊所",
+      "site": "门诊",
+      "serial": "X200-2023-00914",
+      "installed_on": "2023-09-01",
+      "warranty_until": "2026-08-31",
+      "warranty_level": "标准保",
+      "status": "在用",
+      "last_service_on": "2026-06-18"
+    },
+    {
+      "device_id": "KR-7710",
+      "model": "KR-X300",
+      "customer": "苏城禾康医院",
+      "site": "手术室",
+      "serial": "X300-2022-00471",
+      "installed_on": "2022-11-20",
+      "warranty_until": "2025-11-19",
+      "warranty_level": "标准保",
+      "status": "在用",
+      "last_service_on": "2025-10-30"
+    },
+    {
+      "device_id": "KR-5502",
+      "model": "KR-X200",
+      "customer": "钱塘仁济医院",
+      "site": "体检中心",
+      "serial": "X200-2025-00073",
+      "installed_on": "2025-02-10",
+      "warranty_until": "2028-02-09",
+      "warranty_level": "全保",
+      "status": "在用",
+      "last_service_on": "2026-11-12"
+    },
+    {
+      "device_id": "KR-9001",
+      "model": "KR-X300",
+      "customer": "蓉城康泰医院",
+      "site": "急诊",
+      "serial": "X300-2025-00256",
+      "installed_on": "2025-08-05",
+      "warranty_until": "2027-08-04",
+      "warranty_level": "标准保",
+      "status": "在用",
+      "last_service_on": "2026-10-08"
+    },
+    {
+      "device_id": "KR-3100",
+      "model": "KR-X100",
+      "customer": "杭城和美医院",
+      "site": "康复科",
+      "serial": "X100-2021-00109",
+      "installed_on": "2021-04-12",
+      "warranty_until": "2024-04-11",
+      "warranty_level": "标准保",
+      "status": "停用待修",
+      "last_service_on": "2026-09-21"
+    }
+  ]
+}

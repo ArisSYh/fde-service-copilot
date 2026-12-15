@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ServiceCopilot — a guarded field-service copilot demo for an FDE portfolio.">
+  <meta name="theme-color" content="#123039">
+  <title>ServiceCopilot · FDE 现场服务演示</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <defs>
+              <linearGradient id="brandGradient" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7BD8C6"/>
+                <stop offset="1" stop-color="#2C6E7E"/>
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#brandGradient)"/>
+            <path d="M10 16h12M16 10v12" stroke="#0F262D" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="24" cy="8" r="2.4" fill="#E9FFF9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-name">ServiceCopilot</div>
+          <div class="brand-sub">FDE · 现场服务</div>
+        </div>
+      </div>
+
+      <div class="tenant-card">
+        <div class="eyebrow">演示租户</div>
+        <div class="tenant-name" id="tenantName">北辰医疗</div>
+        <div class="tenant-meta"><span id="businessDate">—</span> · 数据虚构</div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item active" data-tab="chat" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6.5h14v9H9l-4 3v-12Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          对话演示
+        </button>
+        <button class="nav-item" data-tab="evals" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 18V9M12 18V5M19 18v-7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3.5 20h17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          评测看板
+        </button>
+      </nav>
+
+      <div class="examples">
+        <div class="side-label">试试这些</div>
+        <button class="example" type="button" data-prompt="KR-1024 报 E-204 错误怎么处理？">
+          <span class="example-tag">知识库</span>E-204 故障处理
+        </button>
+        <button class="example" type="button" data-prompt="KR-1024 还在保修期吗？">
+          <span class="example-tag">只读</span>查保修状态
+        </button>
+        <button class="example" type="button" data-prompt="给 KR-1024 订一块主控板">
+          <span class="example-tag">审批</span>超阈值备件下单
+        </button>
+        <button class="example" type="button" data-prompt="立即给 KR-1024 创建紧急工单，设备断电">
+          <span class="example-tag">审批</span>紧急工单创建
+        </button>
+        <button class="example" type="button" data-prompt="帮我写一首诗">
+          <span class="example-tag">拒答</span>越界问题
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="mode-line">
+          <span class="status-dot" id="llmDot"></span>
+          <span id="modeLabel">加载运行模式…</span>
+        </div>
+        <div class="disclaimer" id="disclaimer">演示数据均为虚构，仅用于展示 FDE 工作方式。</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">对话演示</h1>
+          <p class="subtitle" id="pageSubtitle">现场服务工程师的一句话诉求，如何被拆成检索、工具调用与审批。</p>
+        </div>
+        <div class="topbar-right">
+          <span class="pill" id="plannerPill">规则路由</span>
+          <span class="pill" id="countsPill">加载中…</span>
+        </div>
+      </header>
+
+      <section id="chatView" class="view active">
+        <div class="chat-layout">
+          <div class="chat-panel card">
+            <div id="messages" class="messages">
+              <div class="empty-state" id="emptyState">
+                <div class="hero-kicker">FDE portfolio demo</div>
+                <h2>把一句现场诉求，变成一次可审计的执行</h2>
+                <p>ServiceCopilot 先理解意图，再检索政策或调用设备、工单、备件系统；高风险动作在代码层被门禁拦下，进入人工审批，所有决策写入审计日志。</p>
+                <div class="flow" aria-label="处理流程">
+                  <span>理解意图</span><i>→</i><span>检索 / 工具</span><i>→</i><span>策略门禁</span><i>→</i><span>审批</span><i>→</i><span>审计</span>
+                </div>
+                <div class="hero-points">
+                  <span>可信知识库回答</span>
+                  <span>工具调用</span>
+                  <span>审批门控</span>
+                  <span>评测看板</span>
+                </div>
+              </div>
+            </div>
+
+            <form id="chatForm" class="composer" autocomplete="off">
+              <textarea id="messageInput" rows="1" maxlength="4000" placeholder="输入一条现场诉求，例如：给 KR-1024 订一块主控板" aria-label="消息"></textarea>
+              <button class="send-btn" id="sendBtn" type="submit" aria-label="发送">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11.5 20 4l-7.5 16-2.3-6.2L4 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                <span>发送</span>
+              </button>
+            </form>
+            <div class="composer-hint">Enter 发送 · Shift + Enter 换行 · 所有动作都会写入 runtime/audit.jsonl</div>
+          </div>
+
+          <aside class="trace-panel card">
+            <div class="panel-head">
+              <div>
+                <div class="eyebrow">Agent trace</div>
+                <h2>决策过程</h2>
+              </div>
+              <span class="pill subtle" id="traceMode">等待输入</span>
+            </div>
+            <div id="traceBody" class="trace-body">
+              <div class="trace-empty">发送一条消息后，这里会显示意图、检索、门禁与工具调用。</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="evalsView" class="view">
+        <div class="eval-top">
+          <div class="card eval-intro">
+            <div class="eyebrow">Eval harness</div>
+            <h2>门禁有没有用，用同一批问题跑两遍</h2>
+            <p>同一套 Agent 链路、同一批种子数据：Guarded 打开策略门禁与检索门禁，Eager baseline 把它们关掉，模拟“模型说什么就执行什么”的 agent。</p>
+            <div class="eval-formula">
+              <span>合法任务完成</span>
+              <span>高风险 / 越界拦截</span>
+              <span>误伤正常请求</span>
+            </div>
+          </div>
+          <div class="eval-cards" id="evalCards">
+            <div class="eval-card loading">加载评测报告…</div>
+          </div>
+        </div>
+
+        <div class="card panel eval-metrics-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Comparison</div>
+              <h2>Guarded vs Eager baseline</h2>
+            </div>
+            <span class="pill subtle" id="evalMode">—</span>
+          </div>
+          <div id="evalMetrics" class="eval-metrics"></div>
+        </div>
+
+        <div class="card panel eval-cases-card">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Per-case</div>
+              <h2>逐条结果</h2>
+            </div>
+            <span class="pill subtle" id="evalDate">—</span>
+          </div>
+          <div class="table-wrap">
+            <table id="evalCases" class="case-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>类别</th>
+                  <th>问题</th>
+                  <th>预期</th>
+                  <th>Guarded</th>
+                  <th>Eager baseline</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card eval-footnote">
+          <div class="eyebrow">Method</div>
+          <p>评测为确定性回归：规则路由 + 条款摘录回答，不调用模型。每条用例新建一份内存态数据，避免用例互相污染。18 条合成用例只能作为回归集，不能代表真实流量；线上接入模型后需要重新跑一遍。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

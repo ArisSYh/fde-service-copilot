@@ -1,0 +1,44 @@
+{
+  "work_orders": [
+    {
+      "work_order_id": "WO-1001",
+      "device_id": "KR-1024",
+      "summary": "屏幕间歇性闪烁",
+      "priority": "普通",
+      "status": "处理中",
+      "opened_on": "2026-12-10",
+      "assignee": "王工",
+      "escalations": []
+    },
+    {
+      "work_order_id": "WO-1002",
+      "device_id": "KR-2088",
+      "summary": "开机报 E-204",
+      "priority": "紧急",
+      "status": "待派工",
+      "opened_on": "2026-12-12",
+      "assignee": "李工",
+      "escalations": []
+    },
+    {
+      "work_order_id": "WO-1003",
+      "device_id": "KR-5502",
+      "summary": "年度保养",
+      "priority": "普通",
+      "status": "已完成",
+      "opened_on": "2026-11-20",
+      "assignee": "赵工",
+      "escalations": []
+    },
+    {
+      "work_order_id": "WO-1004",
+      "device_id": "KR-7710",
+      "summary": "电源模块无输出",
+      "priority": "普通",
+      "status": "处理中",
+      "opened_on": "2026-12-05",
+      "assignee": "陈工",
+      "escalations": []
+    }
+  ]
+}
