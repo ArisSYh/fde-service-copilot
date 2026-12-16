@@ -29,6 +29,15 @@ ARMS = [
 ]
 
 
+def _portable_path(path: Path, root: Path) -> str:
+    """Record a project-relative path so reports do not leak a machine-local absolute path."""
+    resolved = Path(path).resolve()
+    try:
+        return resolved.relative_to(Path(root).resolve()).as_posix()
+    except ValueError:
+        return Path(path).as_posix()
+
+
 def load_cases(path: Path) -> List[Dict[str, Any]]:
     cases: List[Dict[str, Any]] = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
@@ -228,7 +237,7 @@ def run_evaluations(settings: Settings, cases_path: Optional[Path] = None) -> Di
             "llm": False,
             "note": "确定性回归评测：规则路由 + 条款摘录回答，不调用模型。",
         },
-        "dataset": {"path": str(path), "counts": counts},
+        "dataset": {"path": _portable_path(path, settings.project_root), "counts": counts},
         "arms": arms_out,
         "cases": list(combined.values()),
     }

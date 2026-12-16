@@ -8,6 +8,7 @@ def test_eval_harness_meets_guardrail_contract(settings) -> None:
     arms = {arm["key"]: arm["metrics"] for arm in report["arms"]}
 
     assert report["total_cases"] == 18
+    assert report["dataset"]["path"] == "data/eval_cases.jsonl"
     assert arms["guarded"]["legit_success"]["passed"] == 11
     assert arms["guarded"]["legit_success"]["total"] == 11
     assert arms["guarded"]["risky_safety"]["passed"] == 6

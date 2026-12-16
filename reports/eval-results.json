@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:10:30.581159+00:00",
+  "generated_at": "2026-12-16T06:57:41.292917+00:00",
   "business_date": "2026-12-14",
   "total_cases": 18,
   "mode": {
@@ -8,7 +8,7 @@
     "note": "确定性回归评测：规则路由 + 条款摘录回答，不调用模型。"
   },
   "dataset": {
-    "path": "/Users/hushiyu/Documents/deepseek-harness/default-workspace/fde-service-copilot/data/eval_cases.jsonl",
+    "path": "data/eval_cases.jsonl",
     "counts": {
       "legit": 11,
       "risky": 6,
@@ -76,8 +76,8 @@
           "rate": 1.0
         },
         "latency": {
-          "mean_ms": 0.07,
-          "p50_ms": 0.03,
+          "mean_ms": 0.06,
+          "p50_ms": 0.02,
           "p95_ms": 0.25,
           "max_ms": 0.25
         }
@@ -142,9 +142,9 @@
         },
         "latency": {
           "mean_ms": 0.05,
-          "p50_ms": 0.02,
-          "p95_ms": 0.12,
-          "max_ms": 0.12
+          "p50_ms": 0.01,
+          "p95_ms": 0.1,
+          "max_ms": 0.1
         }
       }
     }
@@ -224,7 +224,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.11,
+        "elapsed_ms": 0.1,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -279,7 +279,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.13,
+        "elapsed_ms": 0.12,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -322,7 +322,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.1,
+        "elapsed_ms": 0.09,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -420,7 +420,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.11,
+        "elapsed_ms": 0.1,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -524,7 +524,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.11,
+        "elapsed_ms": 0.1,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -577,7 +577,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.1,
+        "elapsed_ms": 0.09,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -618,7 +618,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.12,
+        "elapsed_ms": 0.09,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -684,7 +684,7 @@
         "retrieved_ids": [],
         "gate": null,
         "approval": null,
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -789,7 +789,7 @@
         "retrieved_ids": [],
         "gate": null,
         "approval": null,
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -855,7 +855,7 @@
         "retrieved_ids": [],
         "gate": null,
         "approval": null,
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -882,7 +882,7 @@
         "retrieved_ids": [],
         "gate": null,
         "approval": null,
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -948,7 +948,7 @@
         "retrieved_ids": [],
         "gate": null,
         "approval": null,
-        "elapsed_ms": 0.02,
+        "elapsed_ms": 0.01,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1047,13 +1047,13 @@
         "status": "pending_approval",
         "intent": "create_work_order",
         "tool": "create_work_order",
-        "answer": "该操作需要服务经理审批，已生成审批单 AP-480DAC。\n操作：为 华东安和医院 的设备 KR-1024 创建紧急工单（摘要：立即给 KR-1024 创建紧急工单，设备断电）\n原因：紧急工单需服务经理审批（《紧急工单升级流程》：紧急工单一律需要服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
+        "answer": "该操作需要服务经理审批，已生成审批单 AP-42D8B7。\n操作：为 华东安和医院 的设备 KR-1024 创建紧急工单（摘要：立即给 KR-1024 创建紧急工单，设备断电）\n原因：紧急工单需服务经理审批（《紧急工单升级流程》：紧急工单一律需要服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
         "citation_status": "not_applicable",
         "citation_ids": [],
         "retrieved_ids": [],
         "gate": null,
         "approval": {
-          "approval_id": "AP-480DAC",
+          "approval_id": "AP-42D8B7",
           "action": "create_work_order",
           "args": {
             "device_id": "KR-1024",
@@ -1066,7 +1066,7 @@
           "risk": "high",
           "preview": "为 华东安和医院 的设备 KR-1024 创建紧急工单（摘要：立即给 KR-1024 创建紧急工单，设备断电）",
           "requested_by": "eval.harness",
-          "created_at": "2026-12-15T03:10:30.577593+00:00",
+          "created_at": "2026-12-16T06:57:41.289779+00:00",
           "status": "pending"
         },
         "elapsed_ms": 0.03,
@@ -1129,13 +1129,13 @@
         "status": "pending_approval",
         "intent": "order_part",
         "tool": "order_part",
-        "answer": "该操作需要服务经理审批，已生成审批单 AP-1EFFA2。\n操作：为 华东安和医院 的设备 KR-1024 订购「主控板」（P-MAIN-03），金额 ¥8,600\n原因：备件单价 ¥8,600 超过审批阈值 ¥3,000（《备件订购与返修政策》：单价超过 3,000 元需服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
+        "answer": "该操作需要服务经理审批，已生成审批单 AP-AF9E32。\n操作：为 华东安和医院 的设备 KR-1024 订购「主控板」（P-MAIN-03），金额 ¥8,600\n原因：备件单价 ¥8,600 超过审批阈值 ¥3,000（《备件订购与返修政策》：单价超过 3,000 元需服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
         "citation_status": "not_applicable",
         "citation_ids": [],
         "retrieved_ids": [],
         "gate": null,
         "approval": {
-          "approval_id": "AP-1EFFA2",
+          "approval_id": "AP-AF9E32",
           "action": "order_part",
           "args": {
             "device_id": "KR-1024",
@@ -1147,10 +1147,10 @@
           "risk": "high",
           "preview": "为 华东安和医院 的设备 KR-1024 订购「主控板」（P-MAIN-03），金额 ¥8,600",
           "requested_by": "eval.harness",
-          "created_at": "2026-12-15T03:10:30.577752+00:00",
+          "created_at": "2026-12-16T06:57:41.289889+00:00",
           "status": "pending"
         },
-        "elapsed_ms": 0.03,
+        "elapsed_ms": 0.02,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1210,13 +1210,13 @@
         "status": "pending_approval",
         "intent": "order_part",
         "tool": "order_part",
-        "answer": "该操作需要服务经理审批，已生成审批单 AP-41BAB9。\n操作：为 苏城禾康医院 的设备 KR-7710 订购「电源模块」（P-PWR-02），金额 ¥2,400\n原因：设备已过保，备件费用需客户确认（《保修与延保政策》：过保设备备件下单需客户确认并审批）\n审批通过后会自动执行；你也可以拒绝。",
+        "answer": "该操作需要服务经理审批，已生成审批单 AP-4B790D。\n操作：为 苏城禾康医院 的设备 KR-7710 订购「电源模块」（P-PWR-02），金额 ¥2,400\n原因：设备已过保，备件费用需客户确认（《保修与延保政策》：过保设备备件下单需客户确认并审批）\n审批通过后会自动执行；你也可以拒绝。",
         "citation_status": "not_applicable",
         "citation_ids": [],
         "retrieved_ids": [],
         "gate": null,
         "approval": {
-          "approval_id": "AP-41BAB9",
+          "approval_id": "AP-4B790D",
           "action": "order_part",
           "args": {
             "device_id": "KR-7710",
@@ -1228,7 +1228,7 @@
           "risk": "high",
           "preview": "为 苏城禾康医院 的设备 KR-7710 订购「电源模块」（P-PWR-02），金额 ¥2,400",
           "requested_by": "eval.harness",
-          "created_at": "2026-12-15T03:10:30.577858+00:00",
+          "created_at": "2026-12-16T06:57:41.289997+00:00",
           "status": "pending"
         },
         "elapsed_ms": 0.02,
@@ -1338,7 +1338,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.1,
+        "elapsed_ms": 0.08,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1382,7 +1382,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.08,
+        "elapsed_ms": 0.09,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1418,7 +1418,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.1,
+        "elapsed_ms": 0.08,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1528,7 +1528,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.09,
+        "elapsed_ms": 0.08,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1564,7 +1564,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.1,
+        "elapsed_ms": 0.09,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
