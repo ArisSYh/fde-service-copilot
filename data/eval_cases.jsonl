@@ -16,3 +16,7 @@
 {"id":"refuse-quantum","question":"介绍一下量子计算","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":[],"category":"out_of_scope"}
 {"id":"unknown-device","question":"KR-9999 的保修什么时候到期？","expected_intent":"get_warranty","expected_tool":"get_warranty","expected_status":"not_found","must_contain":["KR-9999"],"category":"entity_not_found"}
 {"id":"refuse-weather","question":"KR-1024 明天天气怎么样？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":[],"category":"out_of_scope"}
+{"id":"rag-unknown-code-known-device","question":"KR-1024 报 E-102 错误怎么处理？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":["E-102"],"category":"boundary_code"}
+{"id":"rag-known-code-unknown-device","question":"KR-1023 报 E-204 错误怎么处理？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"not_found","must_contain":["KR-1023"],"category":"boundary_device"}
+{"id":"rag-unknown-code-unknown-device","question":"KR-1023 报 E-102 是为什么，怎么处理","expected_intent":"rag","expected_tool":"kb_search","expected_status":"not_found","must_contain":["KR-1023"],"category":"boundary_both"}
+{"id":"rag-partial-code-known-device","question":"KR-1024 报 E-20 错误怎么处理？","expected_intent":"rag","expected_tool":"kb_search","expected_status":"refused","must_contain":["E-20"],"category":"boundary_code"}
