@@ -1,4 +1,6 @@
-.PHONY: install test run eval docker
+.PHONY: install test run eval docker mcp-install mcp-test mcp-run
+
+MCP_PYTHON ?= python3.14
 
 install:
 	python3 -m venv .venv
@@ -16,3 +18,14 @@ eval:
 
 docker:
 	docker compose up --build
+
+mcp-install:
+	$(MCP_PYTHON) -m venv .venv-mcp
+	.venv-mcp/bin/python -m pip install --upgrade pip setuptools wheel
+	.venv-mcp/bin/pip install -e ".[dev,mcp]"
+
+mcp-test:
+	.venv-mcp/bin/python -m pytest -q tests/test_mcp.py
+
+mcp-run:
+	.venv-mcp/bin/copilot-mcp

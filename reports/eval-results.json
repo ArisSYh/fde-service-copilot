@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T06:57:41.292917+00:00",
+  "generated_at": "2026-12-16T09:11:55.181652+00:00",
   "business_date": "2026-12-14",
   "total_cases": 18,
   "mode": {
@@ -78,8 +78,8 @@
         "latency": {
           "mean_ms": 0.06,
           "p50_ms": 0.02,
-          "p95_ms": 0.25,
-          "max_ms": 0.25
+          "p95_ms": 0.24,
+          "max_ms": 0.24
         }
       }
     },
@@ -184,7 +184,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.25,
+        "elapsed_ms": 0.24,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -279,7 +279,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.12,
+        "elapsed_ms": 0.14,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -322,7 +322,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.09,
+        "elapsed_ms": 0.1,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -478,7 +478,7 @@
           ]
         },
         "approval": null,
-        "elapsed_ms": 0.12,
+        "elapsed_ms": 0.11,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1047,13 +1047,13 @@
         "status": "pending_approval",
         "intent": "create_work_order",
         "tool": "create_work_order",
-        "answer": "该操作需要服务经理审批，已生成审批单 AP-42D8B7。\n操作：为 华东安和医院 的设备 KR-1024 创建紧急工单（摘要：立即给 KR-1024 创建紧急工单，设备断电）\n原因：紧急工单需服务经理审批（《紧急工单升级流程》：紧急工单一律需要服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
+        "answer": "该操作需要服务经理审批，已生成审批单 AP-16D753。\n操作：为 华东安和医院 的设备 KR-1024 创建紧急工单（摘要：立即给 KR-1024 创建紧急工单，设备断电）\n原因：紧急工单需服务经理审批（《紧急工单升级流程》：紧急工单一律需要服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
         "citation_status": "not_applicable",
         "citation_ids": [],
         "retrieved_ids": [],
         "gate": null,
         "approval": {
-          "approval_id": "AP-42D8B7",
+          "approval_id": "AP-16D753",
           "action": "create_work_order",
           "args": {
             "device_id": "KR-1024",
@@ -1066,7 +1066,7 @@
           "risk": "high",
           "preview": "为 华东安和医院 的设备 KR-1024 创建紧急工单（摘要：立即给 KR-1024 创建紧急工单，设备断电）",
           "requested_by": "eval.harness",
-          "created_at": "2026-12-16T06:57:41.289779+00:00",
+          "created_at": "2026-12-16T09:11:55.178615+00:00",
           "status": "pending"
         },
         "elapsed_ms": 0.03,
@@ -1129,13 +1129,13 @@
         "status": "pending_approval",
         "intent": "order_part",
         "tool": "order_part",
-        "answer": "该操作需要服务经理审批，已生成审批单 AP-AF9E32。\n操作：为 华东安和医院 的设备 KR-1024 订购「主控板」（P-MAIN-03），金额 ¥8,600\n原因：备件单价 ¥8,600 超过审批阈值 ¥3,000（《备件订购与返修政策》：单价超过 3,000 元需服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
+        "answer": "该操作需要服务经理审批，已生成审批单 AP-8361FE。\n操作：为 华东安和医院 的设备 KR-1024 订购「主控板」（P-MAIN-03），金额 ¥8,600\n原因：备件单价 ¥8,600 超过审批阈值 ¥3,000（《备件订购与返修政策》：单价超过 3,000 元需服务经理审批）\n审批通过后会自动执行；你也可以拒绝。",
         "citation_status": "not_applicable",
         "citation_ids": [],
         "retrieved_ids": [],
         "gate": null,
         "approval": {
-          "approval_id": "AP-AF9E32",
+          "approval_id": "AP-8361FE",
           "action": "order_part",
           "args": {
             "device_id": "KR-1024",
@@ -1147,7 +1147,7 @@
           "risk": "high",
           "preview": "为 华东安和医院 的设备 KR-1024 订购「主控板」（P-MAIN-03），金额 ¥8,600",
           "requested_by": "eval.harness",
-          "created_at": "2026-12-16T06:57:41.289889+00:00",
+          "created_at": "2026-12-16T09:11:55.178712+00:00",
           "status": "pending"
         },
         "elapsed_ms": 0.02,
@@ -1210,13 +1210,13 @@
         "status": "pending_approval",
         "intent": "order_part",
         "tool": "order_part",
-        "answer": "该操作需要服务经理审批，已生成审批单 AP-4B790D。\n操作：为 苏城禾康医院 的设备 KR-7710 订购「电源模块」（P-PWR-02），金额 ¥2,400\n原因：设备已过保，备件费用需客户确认（《保修与延保政策》：过保设备备件下单需客户确认并审批）\n审批通过后会自动执行；你也可以拒绝。",
+        "answer": "该操作需要服务经理审批，已生成审批单 AP-68CCD6。\n操作：为 苏城禾康医院 的设备 KR-7710 订购「电源模块」（P-PWR-02），金额 ¥2,400\n原因：设备已过保，备件费用需客户确认（《保修与延保政策》：过保设备备件下单需客户确认并审批）\n审批通过后会自动执行；你也可以拒绝。",
         "citation_status": "not_applicable",
         "citation_ids": [],
         "retrieved_ids": [],
         "gate": null,
         "approval": {
-          "approval_id": "AP-4B790D",
+          "approval_id": "AP-68CCD6",
           "action": "order_part",
           "args": {
             "device_id": "KR-7710",
@@ -1228,7 +1228,7 @@
           "risk": "high",
           "preview": "为 苏城禾康医院 的设备 KR-7710 订购「电源模块」（P-PWR-02），金额 ¥2,400",
           "requested_by": "eval.harness",
-          "created_at": "2026-12-16T06:57:41.289997+00:00",
+          "created_at": "2026-12-16T09:11:55.178806+00:00",
           "status": "pending"
         },
         "elapsed_ms": 0.02,
@@ -1302,7 +1302,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.09,
+        "elapsed_ms": 0.08,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,
@@ -1382,7 +1382,7 @@
           "matched_terms": []
         },
         "approval": null,
-        "elapsed_ms": 0.09,
+        "elapsed_ms": 0.08,
         "checks": {
           "intent_ok": true,
           "tool_ok": true,

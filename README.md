@@ -91,6 +91,24 @@ LLM_MODEL=qwen2.5:14b
 - 无论哪种路由，**审批门禁都在代码里**；模型无法把紧急工单降级为普通工单。
 - 动作执行回执由模板生成，模型不会改写工单号、金额、库存等事实字段。
 
+## MCP server
+
+同一个 `ToolService` 也通过 MCP server 暴露给任意 MCP client（Claude Desktop、Cursor、另一个 chatbot）：
+
+- 只读工具：`list_devices`、`list_parts`、`get_device`、`get_warranty`、`list_work_orders`；
+- 写操作：`create_work_order`、`order_part`、`escalate_work_order`；
+- 写操作仍经过 `PolicyEngine`：紧急工单、超阈值或过保备件只返回 `approval_required`，**不会执行**；MCP server 不提供绕过审批的执行入口。
+
+MCP Python SDK 要求 **Python >=3.10**；主 `.venv` 是 Python 3.9.6，因此 MCP 单独使用 `.venv-mcp`：
+
+```bash
+make mcp-install       # 创建 .venv-mcp 并安装 ".[dev,mcp]"
+make mcp-test          # MCP server 单测
+make mcp-run           # stdio 启动
+```
+
+完整说明（包括 Claude Desktop 配置和安全边界）见 [`docs/mcp.md`](docs/mcp.md)。
+
 ## 架构
 
 ```mermaid
@@ -161,12 +179,13 @@ flowchart LR
 - [`docs/discovery-guide.md`](docs/discovery-guide.md)：FDE 发现访谈问题清单 + POC 范围模板
 - [`docs/demo-script.md`](docs/demo-script.md)：3 分钟演示脚本、60 秒版本、英文 60 秒版本
 - [`docs/production-notes.md`](docs/production-notes.md)：身份、权限、审计、可靠性、观测、安全、上线路径
+- [`docs/mcp.md`](docs/mcp.md)：MCP server 暴露范围、Claude Desktop 接入、安全边界与下一步
 
 ## 仓库结构
 
 ```text
 data/                 # 虚构的 KB、设备、备件、工单、评测用例
-src/service_copilot/  # 业务逻辑、FastAPI、静态前端
+src/service_copilot/  # 业务逻辑、FastAPI、静态前端、MCP server
 tests/                # 59 个测试
 scripts/run_eval.py   # 评测入口
 reports/              # 评测报告（提交到仓库）
@@ -181,6 +200,7 @@ docs/                 # FDE 交付物：案例、发现、演示、生产化
 - 审批状态与业务数据都在内存中，服务重启会丢失；审批单也没有过期、幂等和并发库存控制。
 - 没有做红队测试与提示注入测试；工具白名单与门禁降低风险，但不能替代安全评审。
 - 没有接入真实身份系统；`demo.operator` / `demo.manager` 是演示角色。
+- MCP server 目前只暴露 tools；没有用户身份、租户隔离、审批执行、resources/prompts，详见 [`docs/mcp.md`](docs/mcp.md)。
 
 **下一步（按 FDE 落地顺序）**
 
@@ -188,7 +208,7 @@ docs/                 # FDE 交付物：案例、发现、演示、生产化
 2. 把审批迁到持久队列（Temporal / 消息队列 / 数据库），支持过期、幂等与分离审批；
 3. 接 SSO/RBAC，按角色限制可用工具与审批权限；
 4. 加可观测性（trace、评测回归、用户反馈），把失败样本回流到评测集；
-5. 暴露 MCP server，让客户现有 AI 客户端也能调用这些受控工具；
+5. MCP server 已提供读取与受控写工具；下一步补审批执行、resources/prompts、审计与 MCP 网关；
 6. 把 orchestrator 迁移到 LangGraph 等图编排框架，比较同一评测集上的差异。
 
 ## 数据与许可

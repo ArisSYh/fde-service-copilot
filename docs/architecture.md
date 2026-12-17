@@ -115,6 +115,17 @@ flowchart LR
 | 无 trace | Langfuse / Phoenix 等 tracing + 评测回流 |
 | 本地 Ollama / 远端 API | 模型网关、成本与延迟预算、缓存 |
 
+## MCP surface
+
+`mcp_server.py` 把同一份 `ToolService` 通过 MCP 暴露给外部 client，并复用 `PolicyEngine`：
+
+- 只读工具直接返回设备、保修、工单、备件目录；
+- 写工具先做 `precheck`，再经过 `PolicyEngine`；
+- 紧急工单、超阈值/过保备件返回 `approval_required`，**不执行**；
+- MCP server 不提供“审批后执行”的工具，避免任意 client 绕过审批。
+
+这条路径刻意没有身份/租户/审批执行，生产化要由 MCP 网关或受保护的执行服务补齐。MCP 在这里是**多客户端复用边界**，不是替代 Agent 控制面的银弹。
+
 ## 为什么不用 LangGraph / LangChain 作为主链路？
 
 不是反对框架。这个 demo 刻意把控制面露出来：审批门禁、参数校验、审计都在自己的代码里，评审能一眼看清“谁决定执行”。下一步才是把同一张图迁移到 LangGraph，并在同一评测集上比较路由准确率、失败模式和维护成本。
